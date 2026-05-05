@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auth — Sign Up / Log In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Decorative background rings -->
+  <div class="bg-ring ring-1"></div>
+  <div class="bg-ring ring-2"></div>
+  <div class="bg-ring ring-3"></div>
+
+  <div class="auth-wrapper">
+
+    <!-- ───────────── SIGN UP CARD ───────────── -->
+    <div class="card" id="card-signup">
+      <h1 class="card-title">Sign up</h1>
+
+      <div class="form-group">
+        <input
+          class="input-field"
+          type="text"
+          id="signup-email"
+          placeholder="Enter your email or phone number"
+          autocomplete="username"
+        />
+        <span class="input-border"></span>
+      </div>
+
+      <div class="form-group">
+        <input
+          class="input-field"
+          type="password"
+          id="signup-password"
+          placeholder="Enter your password"
+          autocomplete="new-password"
+        />
+        <button class="eye-btn" aria-label="Toggle password visibility" data-target="signup-password">
+          <!-- eye open -->
+          <svg class="eye-icon eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="12" rx="9" ry="5.5"/>
+            <circle cx="12" cy="12" r="2.5"/>
+          </svg>
+          <!-- eye closed -->
+          <svg class="eye-icon eye-closed hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.94 17.94A10.06 10.06 0 0 1 12 20c-5 0-9-4-9-8a9.77 9.77 0 0 1 2.06-5.94"/>
+            <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c5 0 9 4 9 8a9.12 9.12 0 0 1-1.55 4.15"/>
+            <line x1="2" y1="2" x2="22" y2="22"/>
+          </svg>
+        </button>
+        <span class="input-border"></span>
+      </div>
+
+      <div class="form-group">
+        <input
+          class="input-field"
+          type="password"
+          id="signup-confirm"
+          placeholder="Confirm your password"
+          autocomplete="new-password"
+        />
+        <button class="eye-btn" aria-label="Toggle confirm password visibility" data-target="signup-confirm">
+          <svg class="eye-icon eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="12" rx="9" ry="5.5"/>
+            <circle cx="12" cy="12" r="2.5"/>
+          </svg>
+          <svg class="eye-icon eye-closed hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.94 17.94A10.06 10.06 0 0 1 12 20c-5 0-9-4-9-8a9.77 9.77 0 0 1 2.06-5.94"/>
+            <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c5 0 9 4 9 8a9.12 9.12 0 0 1-1.55 4.15"/>
+            <line x1="2" y1="2" x2="22" y2="22"/>
+          </svg>
+        </button>
+        <span class="input-border"></span>
+      </div>
+
+      <p class="error-msg" id="signup-error"></p>
+
+      <button class="btn-primary" id="btn-signup">Sign up</button>
+
+      <p class="switch-text">
+        If you have already account
+        <a href="#" class="switch-link" data-show="login">Log in</a>
+      </p>
+    </div>
+
+    <!-- ───────────── LOG IN CARD ───────────── -->
+    <div class="card hidden-card" id="card-login">
+      <h1 class="card-title">Log in</h1>
+
+      <div class="form-group">
+        <input
+          class="input-field"
+          type="text"
+          id="login-email"
+          placeholder="Enter your email or phone number"
+          autocomplete="username"
+        />
+        <span class="input-border"></span>
+      </div>
+
+      <div class="form-group">
+        <input
+          class="input-field"
+          type="password"
+          id="login-password"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+        />
+        <button class="eye-btn" aria-label="Toggle password visibility" data-target="login-password">
+          <svg class="eye-icon eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="12" rx="9" ry="5.5"/>
+            <circle cx="12" cy="12" r="2.5"/>
+          </svg>
+          <svg class="eye-icon eye-closed hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.94 17.94A10.06 10.06 0 0 1 12 20c-5 0-9-4-9-8a9.77 9.77 0 0 1 2.06-5.94"/>
+            <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c5 0 9 4 9 8a9.12 9.12 0 0 1-1.55 4.15"/>
+            <line x1="2" y1="2" x2="22" y2="22"/>
+          </svg>
+        </button>
+        <span class="input-border"></span>
+      </div>
+
+      <p class="forgot-link-wrap">
+        <a href="#" class="forgot-link">Forgot password?</a>
+      </p>
+
+      <p class="error-msg" id="login-error"></p>
+
+      <button class="btn-primary" id="btn-login">Login</button>
+
+      <p class="switch-text">
+        Don't have an account?
+        <a href="#" class="switch-link" data-show="signup">Sign up</a>
+      </p>
+    </div>
+
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
